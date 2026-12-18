@@ -2,15 +2,22 @@
 
 | Path | Contents |
 |---|---|
-| `results.csv` | the results file of the final report: one row per model, data set, condition and metric, with its 95 % bootstrap interval over problems |
-| `report_numbers.json` | the other numbers quoted in the report: paired differences, splits and counts |
-| `scores/` | Pass@1, Pass@5 and Pass@10 per condition and token budget, and per problem |
-| `analysis/` | bootstrap intervals, per-problem transitions, response outcomes, scores by difficulty level |
-| `figures/` | the figures of the presentation |
-| `banks/` | every sampled response (not in the submitted archive because of its size) |
+| `results.csv` | every score in one file: one row per model, data set, condition and metric, with its 95% bootstrap interval over problems |
+| `report_numbers.json` | other quoted numbers: paired differences, splits of the Pass@1 change, counts of problems |
+| `scores/<model>/<data set>/` | Pass@1, Pass@5 and Pass@10 per condition, one file per token budget, and `per_problem.csv` |
+| `analysis/<model>/<data set>/` | bootstrap intervals, per-problem transitions and the mean scores per condition |
+| `analysis/outcomes/` | how the responses end: correct, wrong, truncated, in a repetition loop |
+| `analysis/levels/` | MATH-500 scores by difficulty level |
+| `figures/` | figures drawn from the scores |
 
-In `results.csv`, `condition` is `sft` (the supervised starting point) or `a<weight>` (GRPO with that feedback
-weight), and `budget` is `none`, `1L`, `4L` or `8L` with L = 3,072 tokens. Shares and scores are fractions.
+A condition is `sft` (the supervised starting point) or `a<weight>` (GRPO with that feedback weight). A budget
+is `none`, `1L`, `4L` or `8L`, with L = 3,072 tokens. Shares and scores are fractions, not percentages.
 
-The main `README.md` (Part 2, step 4) gives the commands that produce these files. Use a new output directory
-for every run of the finite simulation.
+`analysis/qwen2.5-1.5b/math500/decision.json` compares reward-only with penalty-only training by the rules in
+`llm/hypotheses.py`, which were fixed before the test sets were read.
+
+The folders named `qwen2.5-math-1.5b` hold a reference run of Qwen2.5-Math-1.5B, tested zero-shot with the same
+prompt and decoding. This model is not trained in this project.
+
+The sampled responses themselves (585 MB) are not in the repository. The main [README](../README.md) gives the
+commands that produce these files.
