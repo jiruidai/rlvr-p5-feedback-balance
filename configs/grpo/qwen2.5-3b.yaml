@@ -1,0 +1,84 @@
+# GRPO with feedback weighting for Qwen2.5-3B (scripts/grpo_feedback.py, open-r1 + TRL 0.18).
+# Pilot starting values: learning rate, steps, micro-batch and vLLM memory share may change after the pilot.
+# On four GPUs (4 x 4090, 2026-11-25), from the repository root; 3B gets only alpha = 0.25, the best on 1.5B.
+#   CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --nproc_per_node 4 --master_port 29500 \
+#     scripts/grpo_feedback.py --config configs/grpo/qwen2.5-3b.yaml \
+#     --feedback_estimator weighted_grpo --feedback_weight 0.25 --seed 1 \
+#     --output_dir runs/grpo/qwen2.5-3b/a0.25
+# Raw-estimator control: --feedback_estimator raw --feedback_weight <lambda> --loss_type dr_grpo
+
+# model: full-parameter SFT baseline (configs/llamafactory/sft_qwen2.5-3b.yaml, then check_checkpoint.py --fix); RL trains LoRA on top
+model_name_or_path: checkpoints/sft/qwen2.5-3b
+torch_dtype: bfloat16
+attn_implementation: sdpa
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# data (scripts/prepare_data.py)
+train_file: data/grpo/train.jsonl
+data_config: configs/llm/data.json  # caps checked against max_prompt_length / max_completion_length
+
+# feedback weighting (override per run on the command line)
+feedback_estimator: weighted_grpo
+feedback_weight: 0.5
+
+# rewards (open-r1 registry): math_accuracy r (shared checker, 0/1) and format f (open-r1's format_reward,
+# <think>...</think><answer>...</answer>). The format term beta * Phi is added after the feedback weighting
+# and is the same in every run; the script fixes TRL's reward_weights to [1, 0], so leave them unset.
+format_weight: 0.1
+
+# objective: token mean within each response, then mean over all G responses (zero-weight ones included)
+loss_type: grpo
+scale_rewards: true
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+mask_truncated_completions: false
+
+# sampling: G = 8 responses per problem, cap L = 3072, the same as Qwen2.5-Math-1.5B (whose 4K context sets it)
+num_generations: 8
+temperature: 1.0
+max_prompt_length: 1024
+max_completion_length: 3072
+use_vllm: true
+vllm_mode: colocate
+# vLLM 0.8.5 takes total x this share and subtracts every live torch tensor of the process, so the share must cover the
+# training copy of the model (5.8 GiB) as well as vLLM's weights and its KV cache. One vLLM copy per GPU at 0.4 (11.5 GiB
+# of weights against 9.6 GiB) stopped at start-up: "No available memory for the cache blocks" (2026-11-26).
+# Tensor parallel 2 splits each vLLM copy over a GPU pair ([0,1] and [2,3]): 2.9 GiB of vLLM weights per GPU.
+# The two ranks of a pair must sample the same tokens; grpo_feedback.py (lockstep) seeds them alike before every
+# generation and checks the result. Without that the first run hung in NCCL at step 3 (2026-11-26).
+# Untested starting values. Lower the share if training runs out of memory; raise it if vLLM reports no KV cache memory.
+vllm_tensor_parallel_size: 2
+vllm_gpu_memory_utilization: 0.5
+
+# batch: 1 x 32 x 4 GPUs = 128 completions = 16 problems x 8 per optimizer step (one generation per step), the same
+# total as 0.5B/1.5B (1 x 64 x 2 GPUs). Micro-batch 1: at 2 the fp32 logit gradient of 2 x 3072 tokens
+# x 151,936 vocab (3.5 GiB) ran out of memory on a 24 GB 4090 next to vLLM (2026-11-24). On two GPUs pass
+# --gradient_accumulation_steps 64; completions_per_step makes the script refuse any other total.
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+completions_per_step: 128
+gradient_checkpointing: true
+gradient_checkpointing_kwargs: {use_reentrant: false}  # torchrun makes accelerate wrap the model in DDP, which fails on reentrant checkpointing (open-r1 recipes set this too)
+ddp_find_unused_parameters: false  # every LoRA weight is used in every forward pass
+bf16: true
+
+# optimisation (pilot)
+learning_rate: 1.0e-5
+lr_scheduler_type: constant_with_warmup
+warmup_ratio: 0.1  # 20 of the 200 steps
+max_steps: 200
+max_grad_norm: 1.0
+seed: 1
+
+# logging and saving
+logging_steps: 1
+log_completions: true
+save_strategy: steps
+save_steps: 50
+report_to: none
+output_dir: runs/grpo/qwen2.5-3b/default

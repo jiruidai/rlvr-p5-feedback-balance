@@ -1,0 +1,2 @@
+label,problems,responses,capped_rate,unparsed_rate,mean_tokens,format_rate,stop_token_rate,same_text_as_sft
+base,1319,1,0.332827899924185,0.6019711902956786,1284.2971948445793,0.03636363636363636,1.0,

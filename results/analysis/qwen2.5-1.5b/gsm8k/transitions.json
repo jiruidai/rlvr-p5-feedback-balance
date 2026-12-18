@@ -1,0 +1,139 @@
+{
+  "bucket_counts": {
+    "usually": 829,
+    "never": 490
+  },
+  "banks": {
+    "a0.0@s1": {
+      "all": {
+        "problems": 1319,
+        "mean_before": 0.6285064442759667,
+        "mean_after": 0.0,
+        "mean_delta": -0.6285064442759667,
+        "gained": 0,
+        "lost": 829
+      },
+      "never": {
+        "problems": 490,
+        "mean_before": 0.0,
+        "mean_after": 0.0,
+        "mean_delta": 0.0,
+        "gained": 0,
+        "lost": 0
+      },
+      "usually": {
+        "problems": 829,
+        "mean_before": 1.0,
+        "mean_after": 0.0,
+        "mean_delta": -1.0,
+        "gained": 0,
+        "lost": 829
+      }
+    },
+    "a0.25@s1": {
+      "all": {
+        "problems": 1319,
+        "mean_before": 0.6285064442759667,
+        "mean_after": 0.7156937073540561,
+        "mean_delta": 0.08718726307808947,
+        "gained": 222,
+        "lost": 107
+      },
+      "never": {
+        "problems": 490,
+        "mean_before": 0.0,
+        "mean_after": 0.4530612244897959,
+        "mean_delta": 0.4530612244897959,
+        "gained": 222,
+        "lost": 0
+      },
+      "usually": {
+        "problems": 829,
+        "mean_before": 1.0,
+        "mean_after": 0.8709288299155609,
+        "mean_delta": -0.12907117008443908,
+        "gained": 0,
+        "lost": 107
+      }
+    },
+    "a0.5@s1": {
+      "all": {
+        "problems": 1319,
+        "mean_before": 0.6285064442759667,
+        "mean_after": 0.7172100075815011,
+        "mean_delta": 0.0887035633055345,
+        "gained": 233,
+        "lost": 116
+      },
+      "never": {
+        "problems": 490,
+        "mean_before": 0.0,
+        "mean_after": 0.47551020408163264,
+        "mean_delta": 0.47551020408163264,
+        "gained": 233,
+        "lost": 0
+      },
+      "usually": {
+        "problems": 829,
+        "mean_before": 1.0,
+        "mean_after": 0.8600723763570567,
+        "mean_delta": -0.1399276236429433,
+        "gained": 0,
+        "lost": 116
+      }
+    },
+    "a0.75@s1": {
+      "all": {
+        "problems": 1319,
+        "mean_before": 0.6285064442759667,
+        "mean_after": 0.7126611068991661,
+        "mean_delta": 0.0841546626231994,
+        "gained": 220,
+        "lost": 109
+      },
+      "never": {
+        "problems": 490,
+        "mean_before": 0.0,
+        "mean_after": 0.4489795918367347,
+        "mean_delta": 0.4489795918367347,
+        "gained": 220,
+        "lost": 0
+      },
+      "usually": {
+        "problems": 829,
+        "mean_before": 1.0,
+        "mean_after": 0.8685162846803377,
+        "mean_delta": -0.13148371531966224,
+        "gained": 0,
+        "lost": 109
+      }
+    },
+    "a1.0@s1": {
+      "all": {
+        "problems": 1319,
+        "mean_before": 0.6285064442759667,
+        "mean_after": 0.6974981046247157,
+        "mean_delta": 0.06899166034874905,
+        "gained": 215,
+        "lost": 124
+      },
+      "never": {
+        "problems": 490,
+        "mean_before": 0.0,
+        "mean_after": 0.4387755102040816,
+        "mean_delta": 0.4387755102040816,
+        "gained": 215,
+        "lost": 0
+      },
+      "usually": {
+        "problems": 829,
+        "mean_before": 1.0,
+        "mean_after": 0.850422195416164,
+        "mean_delta": -0.14957780458383596,
+        "gained": 0,
+        "lost": 124
+      }
+    }
+  },
+  "conditions_seed_mean": {}
+}

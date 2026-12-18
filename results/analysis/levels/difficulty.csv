@@ -1,0 +1,501 @@
+prompt_id,level,subject
+0,2,Precalculus
+1,5,Intermediate Algebra
+2,3,Algebra
+3,3,Number Theory
+4,2,Algebra
+5,2,Prealgebra
+6,3,Number Theory
+7,4,Precalculus
+8,3,Algebra
+9,5,Prealgebra
+10,3,Number Theory
+11,5,Intermediate Algebra
+12,5,Number Theory
+13,2,Geometry
+14,1,Precalculus
+15,5,Precalculus
+16,1,Intermediate Algebra
+17,4,Precalculus
+18,1,Geometry
+19,3,Intermediate Algebra
+20,3,Algebra
+21,3,Intermediate Algebra
+22,5,Algebra
+23,5,Algebra
+24,5,Algebra
+25,5,Intermediate Algebra
+26,5,Counting & Probability
+27,2,Prealgebra
+28,2,Precalculus
+29,2,Counting & Probability
+30,3,Number Theory
+31,4,Prealgebra
+32,4,Counting & Probability
+33,4,Algebra
+34,4,Counting & Probability
+35,2,Number Theory
+36,2,Intermediate Algebra
+37,3,Geometry
+38,1,Algebra
+39,3,Number Theory
+40,2,Prealgebra
+41,4,Geometry
+42,2,Algebra
+43,5,Intermediate Algebra
+44,5,Prealgebra
+45,3,Geometry
+46,2,Precalculus
+47,5,Algebra
+48,2,Algebra
+49,4,Prealgebra
+50,5,Number Theory
+51,2,Intermediate Algebra
+52,5,Prealgebra
+53,2,Precalculus
+54,2,Prealgebra
+55,4,Algebra
+56,3,Algebra
+57,2,Intermediate Algebra
+58,1,Algebra
+59,2,Prealgebra
+60,5,Intermediate Algebra
+61,3,Intermediate Algebra
+62,5,Precalculus
+63,5,Intermediate Algebra
+64,4,Precalculus
+65,1,Prealgebra
+66,3,Algebra
+67,4,Prealgebra
+68,4,Precalculus
+69,4,Intermediate Algebra
+70,2,Number Theory
+71,4,Number Theory
+72,2,Geometry
+73,4,Algebra
+74,2,Precalculus
+75,4,Counting & Probability
+76,2,Intermediate Algebra
+77,1,Algebra
+78,4,Intermediate Algebra
+79,1,Prealgebra
+80,5,Intermediate Algebra
+81,3,Algebra
+82,5,Algebra
+83,2,Intermediate Algebra
+84,4,Algebra
+85,4,Geometry
+86,1,Prealgebra
+87,1,Algebra
+88,5,Algebra
+89,4,Number Theory
+90,3,Prealgebra
+91,3,Algebra
+92,4,Counting & Probability
+93,4,Algebra
+94,5,Prealgebra
+95,2,Precalculus
+96,5,Intermediate Algebra
+97,1,Prealgebra
+98,2,Prealgebra
+99,3,Precalculus
+100,5,Geometry
+101,5,Intermediate Algebra
+102,1,Intermediate Algebra
+103,5,Intermediate Algebra
+104,4,Intermediate Algebra
+105,3,Prealgebra
+106,2,Intermediate Algebra
+107,2,Number Theory
+108,3,Intermediate Algebra
+109,5,Precalculus
+110,4,Intermediate Algebra
+111,3,Counting & Probability
+112,4,Algebra
+113,2,Algebra
+114,3,Intermediate Algebra
+115,2,Counting & Probability
+116,2,Algebra
+117,2,Algebra
+118,5,Intermediate Algebra
+119,3,Prealgebra
+120,2,Intermediate Algebra
+121,2,Prealgebra
+122,3,Algebra
+123,4,Geometry
+124,4,Algebra
+125,4,Algebra
+126,4,Intermediate Algebra
+127,3,Number Theory
+128,3,Algebra
+129,5,Geometry
+130,4,Number Theory
+131,4,Algebra
+132,3,Prealgebra
+133,3,Prealgebra
+134,4,Intermediate Algebra
+135,5,Prealgebra
+136,5,Intermediate Algebra
+137,4,Number Theory
+138,4,Counting & Probability
+139,3,Intermediate Algebra
+140,4,Number Theory
+141,1,Number Theory
+142,5,Counting & Probability
+143,3,Precalculus
+144,1,Precalculus
+145,5,Intermediate Algebra
+146,3,Algebra
+147,5,Intermediate Algebra
+148,1,Algebra
+149,2,Number Theory
+150,5,Intermediate Algebra
+151,5,Precalculus
+152,5,Geometry
+153,4,Counting & Probability
+154,5,Geometry
+155,4,Counting & Probability
+156,3,Precalculus
+157,2,Intermediate Algebra
+158,4,Algebra
+159,4,Algebra
+160,2,Number Theory
+161,2,Algebra
+162,5,Prealgebra
+163,5,Algebra
+164,2,Precalculus
+165,4,Prealgebra
+166,5,Prealgebra
+167,1,Algebra
+168,5,Counting & Probability
+169,2,Geometry
+170,5,Algebra
+171,1,Prealgebra
+172,1,Algebra
+173,5,Algebra
+174,3,Algebra
+175,2,Intermediate Algebra
+176,3,Number Theory
+177,3,Geometry
+178,2,Prealgebra
+179,4,Precalculus
+180,3,Prealgebra
+181,3,Algebra
+182,2,Prealgebra
+183,4,Algebra
+184,5,Intermediate Algebra
+185,1,Algebra
+186,4,Number Theory
+187,1,Algebra
+188,5,Algebra
+189,5,Geometry
+190,5,Counting & Probability
+191,2,Algebra
+192,3,Geometry
+193,3,Intermediate Algebra
+194,5,Intermediate Algebra
+195,4,Intermediate Algebra
+196,1,Algebra
+197,5,Number Theory
+198,3,Counting & Probability
+199,2,Prealgebra
+200,4,Prealgebra
+201,4,Number Theory
+202,5,Algebra
+203,3,Intermediate Algebra
+204,5,Intermediate Algebra
+205,3,Precalculus
+206,2,Precalculus
+207,2,Counting & Probability
+208,3,Number Theory
+209,2,Number Theory
+210,4,Prealgebra
+211,2,Prealgebra
+212,3,Algebra
+213,4,Intermediate Algebra
+214,5,Counting & Probability
+215,4,Algebra
+216,4,Prealgebra
+217,4,Number Theory
+218,2,Algebra
+219,4,Counting & Probability
+220,5,Prealgebra
+221,3,Number Theory
+222,4,Geometry
+223,3,Number Theory
+224,4,Precalculus
+225,3,Algebra
+226,3,Counting & Probability
+227,3,Precalculus
+228,4,Precalculus
+229,4,Prealgebra
+230,4,Intermediate Algebra
+231,4,Algebra
+232,5,Intermediate Algebra
+233,2,Precalculus
+234,3,Intermediate Algebra
+235,4,Prealgebra
+236,4,Precalculus
+237,1,Intermediate Algebra
+238,5,Algebra
+239,5,Geometry
+240,4,Prealgebra
+241,5,Algebra
+242,5,Algebra
+243,2,Geometry
+244,5,Prealgebra
+245,4,Intermediate Algebra
+246,2,Algebra
+247,3,Intermediate Algebra
+248,4,Precalculus
+249,4,Number Theory
+250,4,Algebra
+251,5,Counting & Probability
+252,5,Algebra
+253,3,Prealgebra
+254,5,Counting & Probability
+255,2,Precalculus
+256,3,Prealgebra
+257,4,Geometry
+258,3,Algebra
+259,1,Intermediate Algebra
+260,3,Precalculus
+261,3,Geometry
+262,1,Prealgebra
+263,4,Geometry
+264,5,Geometry
+265,2,Algebra
+266,3,Prealgebra
+267,1,Geometry
+268,1,Number Theory
+269,3,Counting & Probability
+270,1,Algebra
+271,4,Number Theory
+272,4,Number Theory
+273,4,Prealgebra
+274,5,Geometry
+275,2,Algebra
+276,5,Algebra
+277,4,Prealgebra
+278,3,Number Theory
+279,5,Prealgebra
+280,4,Number Theory
+281,4,Prealgebra
+282,4,Algebra
+283,3,Prealgebra
+284,5,Precalculus
+285,4,Intermediate Algebra
+286,5,Intermediate Algebra
+287,5,Number Theory
+288,5,Precalculus
+289,3,Intermediate Algebra
+290,3,Algebra
+291,4,Counting & Probability
+292,4,Intermediate Algebra
+293,5,Algebra
+294,4,Number Theory
+295,3,Precalculus
+296,2,Intermediate Algebra
+297,4,Number Theory
+298,4,Precalculus
+299,4,Geometry
+300,4,Counting & Probability
+301,5,Prealgebra
+302,4,Prealgebra
+303,5,Geometry
+304,3,Intermediate Algebra
+305,4,Algebra
+306,5,Intermediate Algebra
+307,2,Precalculus
+308,5,Geometry
+309,3,Number Theory
+310,2,Algebra
+311,4,Number Theory
+312,1,Intermediate Algebra
+313,5,Prealgebra
+314,2,Geometry
+315,4,Algebra
+316,2,Algebra
+317,5,Intermediate Algebra
+318,2,Algebra
+319,3,Algebra
+320,5,Geometry
+321,5,Prealgebra
+322,3,Algebra
+323,5,Counting & Probability
+324,4,Geometry
+325,2,Geometry
+326,2,Precalculus
+327,5,Intermediate Algebra
+328,5,Algebra
+329,4,Prealgebra
+330,5,Counting & Probability
+331,5,Algebra
+332,4,Intermediate Algebra
+333,4,Intermediate Algebra
+334,3,Algebra
+335,4,Number Theory
+336,1,Algebra
+337,3,Prealgebra
+338,3,Number Theory
+339,3,Intermediate Algebra
+340,3,Precalculus
+341,4,Algebra
+342,3,Prealgebra
+343,2,Counting & Probability
+344,2,Intermediate Algebra
+345,3,Algebra
+346,4,Algebra
+347,3,Algebra
+348,2,Counting & Probability
+349,4,Counting & Probability
+350,2,Number Theory
+351,3,Precalculus
+352,4,Precalculus
+353,4,Counting & Probability
+354,4,Algebra
+355,5,Intermediate Algebra
+356,5,Algebra
+357,5,Prealgebra
+358,2,Intermediate Algebra
+359,4,Intermediate Algebra
+360,3,Precalculus
+361,4,Intermediate Algebra
+362,1,Counting & Probability
+363,2,Algebra
+364,4,Intermediate Algebra
+365,5,Number Theory
+366,4,Number Theory
+367,4,Algebra
+368,2,Geometry
+369,2,Prealgebra
+370,1,Precalculus
+371,5,Intermediate Algebra
+372,2,Geometry
+373,5,Algebra
+374,1,Algebra
+375,5,Number Theory
+376,4,Geometry
+377,3,Number Theory
+378,3,Prealgebra
+379,4,Prealgebra
+380,4,Intermediate Algebra
+381,5,Counting & Probability
+382,5,Intermediate Algebra
+383,4,Algebra
+384,2,Prealgebra
+385,5,Prealgebra
+386,3,Algebra
+387,1,Algebra
+388,5,Algebra
+389,3,Geometry
+390,5,Algebra
+391,5,Algebra
+392,5,Precalculus
+393,3,Algebra
+394,5,Intermediate Algebra
+395,1,Algebra
+396,3,Prealgebra
+397,2,Prealgebra
+398,4,Prealgebra
+399,2,Prealgebra
+400,5,Geometry
+401,5,Intermediate Algebra
+402,3,Precalculus
+403,4,Number Theory
+404,1,Counting & Probability
+405,4,Prealgebra
+406,1,Number Theory
+407,4,Algebra
+408,5,Precalculus
+409,4,Intermediate Algebra
+410,2,Prealgebra
+411,3,Prealgebra
+412,4,Intermediate Algebra
+413,2,Algebra
+414,4,Algebra
+415,5,Number Theory
+416,3,Precalculus
+417,5,Algebra
+418,5,Algebra
+419,4,Precalculus
+420,3,Precalculus
+421,5,Precalculus
+422,5,Intermediate Algebra
+423,5,Number Theory
+424,5,Algebra
+425,5,Precalculus
+426,3,Geometry
+427,2,Algebra
+428,4,Intermediate Algebra
+429,3,Intermediate Algebra
+430,2,Prealgebra
+431,4,Precalculus
+432,5,Intermediate Algebra
+433,2,Number Theory
+434,5,Prealgebra
+435,5,Algebra
+436,4,Counting & Probability
+437,3,Algebra
+438,2,Number Theory
+439,3,Intermediate Algebra
+440,3,Algebra
+441,4,Prealgebra
+442,4,Algebra
+443,4,Algebra
+444,5,Counting & Probability
+445,4,Intermediate Algebra
+446,4,Algebra
+447,1,Prealgebra
+448,5,Number Theory
+449,1,Algebra
+450,5,Number Theory
+451,3,Number Theory
+452,2,Algebra
+453,2,Algebra
+454,5,Precalculus
+455,2,Counting & Probability
+456,1,Intermediate Algebra
+457,1,Number Theory
+458,3,Prealgebra
+459,5,Algebra
+460,4,Prealgebra
+461,4,Algebra
+462,2,Number Theory
+463,2,Algebra
+464,3,Intermediate Algebra
+465,4,Number Theory
+466,5,Precalculus
+467,2,Prealgebra
+468,4,Algebra
+469,3,Algebra
+470,5,Intermediate Algebra
+471,3,Prealgebra
+472,1,Algebra
+473,5,Prealgebra
+474,1,Intermediate Algebra
+475,5,Counting & Probability
+476,2,Prealgebra
+477,3,Number Theory
+478,5,Intermediate Algebra
+479,5,Number Theory
+480,2,Precalculus
+481,5,Intermediate Algebra
+482,5,Number Theory
+483,3,Precalculus
+484,3,Intermediate Algebra
+485,2,Counting & Probability
+486,3,Geometry
+487,1,Number Theory
+488,5,Prealgebra
+489,3,Intermediate Algebra
+490,5,Intermediate Algebra
+491,5,Prealgebra
+492,3,Precalculus
+493,5,Algebra
+494,5,Intermediate Algebra
+495,4,Intermediate Algebra
+496,3,Intermediate Algebra
+497,5,Geometry
+498,5,Intermediate Algebra
+499,4,Geometry

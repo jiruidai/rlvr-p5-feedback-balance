@@ -1,0 +1,15 @@
+# local environment and outputs (README: not part of the repository)
+/.venv/
+/model/
+/checkpoints/
+/runs/
+/data/raw/
+/results/banks/
+/results/slides/
+swanlog/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/

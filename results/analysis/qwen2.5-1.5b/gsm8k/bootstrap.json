@@ -1,0 +1,37 @@
+{
+  "sft vs a1.0@s1 pass1": {
+    "mean_b_minus_a": 0.06899166034874905,
+    "lower": 0.04169825625473844,
+    "upper": 0.09704321455648218,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  "sft vs a0.75@s1 pass1": {
+    "mean_b_minus_a": 0.0841546626231994,
+    "lower": 0.0576194086429113,
+    "upper": 0.10917361637604246,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  "sft vs a0.5@s1 pass1": {
+    "mean_b_minus_a": 0.0887035633055345,
+    "lower": 0.06139120545868082,
+    "upper": 0.11675511751326763,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  "sft vs a0.25@s1 pass1": {
+    "mean_b_minus_a": 0.08718726307808947,
+    "lower": 0.06141015921152388,
+    "upper": 0.11448066717210008,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  },
+  "a1.0 vs a0.25@s1 pass1": {
+    "mean_b_minus_a": 0.01819560272934041,
+    "lower": -0.007600454890068232,
+    "upper": 0.04397270659590599,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  }
+}

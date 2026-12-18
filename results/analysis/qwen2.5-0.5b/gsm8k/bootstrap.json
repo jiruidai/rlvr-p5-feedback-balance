@@ -1,0 +1,9 @@
+{
+  "sft vs a0.25@s1 pass1": {
+    "mean_b_minus_a": -0.13495072024260804,
+    "lower": -0.16300227445034116,
+    "upper": -0.1068991660348749,
+    "prompts": 1319,
+    "scope": "paired prompt resampling, conditional on these trained models and response banks"
+  }
+}

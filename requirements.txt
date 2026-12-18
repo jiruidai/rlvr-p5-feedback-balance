@@ -1,0 +1,70 @@
+# One environment for the whole project (Python 3.11): finite simulation, data preparation,
+# LLaMA-Factory SFT, open-r1 GRPO and vLLM evaluation. Install with scripts/setup_env.sh.
+#
+# Pins follow open-r1's setup.py (third_party/open-r1, the last release of the project) and all
+# fall inside LLaMA-Factory v0.9.4's ranges (third_party/LLaMA-Factory/pyproject.toml). The two
+# frameworks are then installed from third_party/ with --no-deps, so nothing here can be changed
+# by their own resolvers.
+#
+# On Linux, PyPI's torch 2.6.0 is the CUDA 12.4 build; on Windows/macOS it is CPU-only and the
+# Linux-only GPU package below is skipped (data prep, unit tests and CPU smoke tests still run).
+
+# finite simulation (src/)
+numpy>=1.24,<3
+matplotlib>=3.7,<4
+
+# training stack (open-r1 pins)
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+transformers==4.52.3
+trl==0.18.0
+accelerate==1.4.0
+peft==0.15.2
+datasets==3.6.0
+huggingface-hub[cli,hf_xet]>=0.30.2,<1.0
+safetensors>=0.3.3
+sentencepiece>=0.1.99
+einops>=0.8.0
+packaging>=23.0
+hf_transfer>=0.1.4
+# imported at module level by open_r1.rewards (the GRPO reward registry): async-lru is in open-r1's
+# install_requires; python-dotenv is in its "code" extra but utils/competitive_programming/morph_client.py
+# imports it unconditionally. e2b / morphcloud are guarded by availability checks and stay uninstalled.
+async-lru>=2.0.5
+python-dotenv
+
+# GRPO rollouts and evaluation sampling (open-r1: trl[vllm]==0.18.0 -> vllm 0.8.5.post1)
+vllm==0.8.5.post1; sys_platform == "linux"
+# full-parameter SFT with ZeRO-3 over the two GPUs (LLaMA-Factory allows <=0.16.9; open-r1's pin)
+deepspeed==0.16.8; sys_platform == "linux"
+
+# answer checker shared by data prep, the GRPO reward and evaluation
+math-verify==0.5.2
+latex2sympy2_extended>=1.0.6
+sympy==1.13.1  # torch 2.6.0's pin; keeps the checker identical on every machine
+
+# data preparation
+pyarrow>=15
+tokenizers
+
+# remaining LLaMA-Factory v0.9.4 dependencies
+torchdata>=0.10.0,<=0.11.0
+gradio>=4.38.0,<=5.50.0
+tyro<0.9.0
+pandas
+scipy
+tiktoken
+modelscope
+av
+fire
+omegaconf
+protobuf
+pyyaml
+pydantic
+uvicorn
+fastapi
+sse-starlette
+
+# Optional, not installed by default: flash-attn (Linux: WITH_FLASH_ATTN=1 scripts/setup_env.sh),
+# liger-kernel/bitsandbytes/wandb (only for open-r1 recipes we do not use: Liger, QLoRA, W&B logging).

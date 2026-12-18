@@ -1,0 +1,59 @@
+# Cold-start SFT, full-parameter, on four GPUs (4 x 4090, 2026-11-25) with DeepSpeed ZeRO-3. Pilot starting values.
+# Launch from the repo root (LLaMA-Factory starts torchrun over every visible GPU), then fix the EOS ids:
+#   CUDA_VISIBLE_DEVICES=0,1,2,3 llamafactory-cli train configs/llamafactory/sft_qwen2.5-3b.yaml
+#   python scripts/check_checkpoint.py checkpoints/sft/qwen2.5-3b --fix
+# output_dir is the SFT baseline that every RL run of this model starts from (full weights, no merge step).
+# cutoff_len 4096 = prompt <= 1024 + response <= 3072 tokens: the same limits as Qwen2.5-Math-1.5B (4K context), so all three models share L.
+
+### model
+# hf download Qwen/Qwen2.5-3B --revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b --local-dir model/Qwen2.5-3B
+model_name_or_path: model/Qwen2.5-3B
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+# ZeRO-3 over 4 GPUs: 16 bytes/param x 3.1B / 4 = about 12.4 GB per GPU before activations, the same as 1.5B on 2 GPUs.
+# On 2 x 24 GB (about 25 GB per GPU) or if this runs out of memory, use configs/deepspeed/ds_z3_offload.json instead:
+# LLaMA-Factory's ds_z3_offload_config.json with the weights kept on the GPUs and zero_force_ds_cpu_optimizer false,
+# so the fp32 master weights and Adam states (about 37 GB) go to CPU RAM (about 64 GB needed) and the Trainer's
+# PyTorch AdamW runs on the CPU without compiling DeepSpeed's CPU Adam.
+deepspeed: third_party/LLaMA-Factory/examples/deepspeed/ds_z3_config.json
+
+### dataset
+# openr1_math_5k is registered in LLaMA-Factory's own data/dataset_info.json and points at
+# data/sft/openr1_math_5k.json (alpaca: instruction = problem, input = "", output = R1 trace in
+# open-r1's format "<think>\n...\n</think>\n<answer>\n...\n</answer>", the final answer boxed inside <answer>).
+dataset: openr1_math_5k
+dataset_dir: third_party/LLaMA-Factory/data
+template: qwen
+# The fixed system prompt; must equal system_prompt in configs/llm/data.json (GRPO and evaluation use it).
+# Double quotes: \n is a newline and \\ a backslash. The second sentence is open-r1's format instruction.
+default_system: "Please reason step by step, and put your final answer within \\boxed{}. Respond in the following format: <think>\n...\n</think>\n<answer>\n...\n</answer>"
+cutoff_len: 4096
+train_on_prompt: false
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+
+### output
+output_dir: checkpoints/sft/qwen2.5-3b
+logging_steps: 10
+save_strategy: "no"  # only the final model is saved
+plot_loss: true
+overwrite_output_dir: false
+report_to: none  # choices: [none, wandb, tensorboard, swanlab, mlflow]
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4  # x 4 GPUs = 16 sequences per update, as 0.5B/1.5B (8 x 2 GPUs); on 2 GPUs use 8
+learning_rate: 1.0e-5
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+ddp_timeout: 180000000
+seed: 42
+
+# No eval split: the project has no validation set, so all 5,000 traces are trained on.

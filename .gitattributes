@@ -1,0 +1,4 @@
+# text files are stored with LF; shell scripts and the data files keep LF on every platform
+* text=auto
+*.sh text eol=lf
+/data/** -text

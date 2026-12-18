@@ -1,0 +1,44 @@
+{
+  "bucket_counts": {
+    "sometimes": 223,
+    "never": 244,
+    "usually": 33
+  },
+  "banks": {
+    "a0.25@s1": {
+      "all": {
+        "problems": 500,
+        "mean_before": 0.132875,
+        "mean_after": 0.076625,
+        "mean_delta": -0.05625,
+        "gained": 8,
+        "lost": 112
+      },
+      "never": {
+        "problems": 244,
+        "mean_before": 0.0,
+        "mean_after": 0.0025614754098360654,
+        "mean_delta": 0.0025614754098360654,
+        "gained": 8,
+        "lost": 0
+      },
+      "sometimes": {
+        "problems": 223,
+        "mean_before": 0.19394618834080718,
+        "mean_after": 0.09809417040358745,
+        "mean_delta": -0.09585201793721973,
+        "gained": 0,
+        "lost": 111
+      },
+      "usually": {
+        "problems": 33,
+        "mean_before": 0.7026515151515151,
+        "mean_after": 0.4791666666666667,
+        "mean_delta": -0.22348484848484848,
+        "gained": 0,
+        "lost": 1
+      }
+    }
+  },
+  "conditions_seed_mean": {}
+}

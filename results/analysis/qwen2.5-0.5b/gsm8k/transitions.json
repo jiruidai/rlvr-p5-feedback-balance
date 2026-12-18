@@ -1,0 +1,35 @@
+{
+  "bucket_counts": {
+    "never": 933,
+    "usually": 386
+  },
+  "banks": {
+    "a0.25@s1": {
+      "all": {
+        "problems": 1319,
+        "mean_before": 0.2926459438968916,
+        "mean_after": 0.15769522365428354,
+        "mean_delta": -0.13495072024260804,
+        "gained": 92,
+        "lost": 270
+      },
+      "never": {
+        "problems": 933,
+        "mean_before": 0.0,
+        "mean_after": 0.09860664523043944,
+        "mean_delta": 0.09860664523043944,
+        "gained": 92,
+        "lost": 0
+      },
+      "usually": {
+        "problems": 386,
+        "mean_before": 1.0,
+        "mean_after": 0.3005181347150259,
+        "mean_delta": -0.6994818652849741,
+        "gained": 0,
+        "lost": 270
+      }
+    }
+  },
+  "conditions_seed_mean": {}
+}

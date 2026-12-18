@@ -1,0 +1,7 @@
+budget,condition,n_seeds,pass1_mean,pass1_halfrange,pass1_seeds
+no budget,sft,1,0.6285064442759667,0.0,0.628506
+no budget,a0.0,1,0.0,0.0,0
+no budget,a0.25,1,0.7156937073540561,0.0,0.715694
+no budget,a0.5,1,0.7172100075815011,0.0,0.71721
+no budget,a0.75,1,0.7126611068991661,0.0,0.712661
+no budget,a1.0,1,0.6974981046247157,0.0,0.697498

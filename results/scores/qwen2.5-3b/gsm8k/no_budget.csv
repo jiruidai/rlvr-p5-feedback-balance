@@ -1,0 +1,3 @@
+label,condition,seed,problems,pass1
+sft,sft,,1319,0.8021228203184231
+a0.25@s1,a0.25,s1,1319,0.824109173616376

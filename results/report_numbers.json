@@ -1,0 +1,185 @@
+{
+ "alpha 0.25 minus alpha 1, 1.5B": {
+  "math500 pass1": [
+   3.9,
+   2.6,
+   5.1
+  ],
+  "math500 pass5": [
+   1.1,
+   -0.7,
+   2.8
+  ],
+  "math500 pass10": [
+   0.2,
+   -2.0,
+   2.4
+  ],
+  "math500 pass1_1L": [
+   3.9,
+   2.6,
+   5.1
+  ],
+  "math500 pass5_1L": [
+   5.0,
+   3.8,
+   6.3
+  ],
+  "math500 pass10_1L": [
+   5.0,
+   3.8,
+   6.3
+  ],
+  "math500 pass1_4L": [
+   3.9,
+   2.6,
+   5.1
+  ],
+  "math500 pass5_4L": [
+   1.3,
+   -0.4,
+   2.9
+  ],
+  "math500 pass10_4L": [
+   1.7,
+   -0.1,
+   3.4
+  ],
+  "gsm8k pass1": [
+   1.8,
+   -0.8,
+   4.4
+  ]
+ },
+ "alpha 0.25 minus SFT, pass1": {
+  "qwen2.5-0.5b math500": [
+   -5.6,
+   -6.8,
+   -4.5
+  ],
+  "qwen2.5-0.5b gsm8k": [
+   -13.5,
+   -16.3,
+   -10.8
+  ],
+  "qwen2.5-1.5b math500": [
+   11.2,
+   9.7,
+   12.7
+  ],
+  "qwen2.5-1.5b gsm8k": [
+   8.7,
+   6.1,
+   11.4
+  ],
+  "qwen2.5-3b math500": [
+   9.9,
+   8.3,
+   11.6
+  ],
+  "qwen2.5-3b gsm8k": [
+   2.2,
+   -0.1,
+   4.4
+  ]
+ },
+ "split of the pass1 change": {
+  "1.5B, alpha 1 to 0.25": {
+   "delta": 3.9,
+   "finishing": 0.7,
+   "accuracy": 3.2
+  },
+  "qwen2.5-0.5b, SFT to 0.25": {
+   "delta": -5.6,
+   "finishing": -8.0,
+   "accuracy": 2.4
+  },
+  "qwen2.5-1.5b, SFT to 0.25": {
+   "delta": 11.2,
+   "finishing": 9.2,
+   "accuracy": 2.0
+  },
+  "qwen2.5-3b, SFT to 0.25": {
+   "delta": 9.9,
+   "finishing": 14.5,
+   "accuracy": -4.6
+  }
+ },
+ "largest shortfall from the best weight": {
+  "a1.0": 3.9,
+  "a0.75": 3.5,
+  "a0.5": 1.3,
+  "a0.25": 0.4,
+  "a0.0": 77.5
+ },
+ "alpha 0.25 minus alpha 1 by level": {
+  "1": {
+   "finished": 0.4,
+   "correct if finished": 2.3
+  },
+  "2": {
+   "finished": 0.6,
+   "correct if finished": 3.8
+  },
+  "3": {
+   "finished": 2.3,
+   "correct if finished": 3.8
+  },
+  "4": {
+   "finished": 3.0,
+   "correct if finished": 4.0
+  },
+  "5": {
+   "finished": 0.7,
+   "correct if finished": 3.2
+  }
+ },
+ "1.5B problems, SFT to 0.25": {
+  "higher": 298,
+  "lower": 69,
+  "never solved by SFT": 141,
+  "of these solved after RL": 57,
+  "solved by SFT, not after RL": 12
+ },
+ "0.5B problems by correct SFT responses of 16": {
+  "none": 244,
+  "at most 2": 356
+ },
+ "alpha 0.25 minus alpha 1 by level, pass": {
+  "pass1": [
+   2.6,
+   4.0,
+   4.6,
+   4.8,
+   2.7
+  ],
+  "pass5": [
+   0.6,
+   2.0,
+   1.8,
+   1.0,
+   0.0
+  ],
+  "pass10": [
+   0.1,
+   1.3,
+   1.0,
+   0.6,
+   -1.5
+  ]
+ },
+ "ten responses of alpha 0.25": {
+  "tokens": 15883,
+  "in units of L": 5.17
+ },
+ "alpha 0, share cut and looping": {
+  "math500": [
+   1.0,
+   1.0
+  ],
+  "gsm8k": [
+   1.0,
+   1.0
+  ]
+ }
+}

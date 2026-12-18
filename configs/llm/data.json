@@ -1,0 +1,38 @@
+{
+  "seed": 2026,
+  "system_prompt": "Please reason step by step, and put your final answer within \\boxed{}. Respond in the following format: <think>\n...\n</think>\n<answer>\n...\n</answer>",
+  "max_prompt_tokens": 1024,
+  "max_response_tokens": 3072,
+  "context_tokens": 4096,
+  "eval_temperature": 0.6,
+  "eval_top_p": 0.95,
+  "fewshot_gsm8k": [
+    ["There are 15 trees in the grove. Grove workers will plant trees in the grove today. After they are done, there will be 21 trees. How many trees did the grove workers plant today?", "There are 15 trees originally. Then there were 21 trees after some more were planted. So there must have been 21 - 15 = 6. The answer is $\\boxed{6}$."],
+    ["If there are 3 cars in the parking lot and 2 more cars arrive, how many cars are in the parking lot?", "There are originally 3 cars. 2 more cars arrive. 3 + 2 = 5. The answer is $\\boxed{5}$."],
+    ["Leah had 32 chocolates and her sister had 42. If they ate 35, how many pieces do they have left in total?", "Originally, Leah had 32 chocolates. Her sister had 42. So in total they had 32 + 42 = 74. After eating 35, they had 74 - 35 = 39. The answer is $\\boxed{39}$."],
+    ["Jason had 20 lollipops. He gave Denny some lollipops. Now Jason has 12 lollipops. How many lollipops did Jason give to Denny?", "Jason started with 20 lollipops. Then he had 12 after giving some to Denny. So he gave Denny 20 - 12 = 8. The answer is $\\boxed{8}$."],
+    ["Shawn has five toys. For Christmas, he got two toys each from his mom and dad. How many toys does he have now?", "Shawn started with 5 toys. If he got 2 toys each from his mom and dad, then that is 4 more toys. 5 + 4 = 9. The answer is $\\boxed{9}$."],
+    ["There were nine computers in the server room. Five more computers were installed each day, from monday to thursday. How many computers are now in the server room?", "There were originally 9 computers. For each of 4 days, 5 more computers were added. So 5 * 4 = 20 computers were added. 9 + 20 is 29. The answer is $\\boxed{29}$."],
+    ["Michael had 58 golf balls. On tuesday, he lost 23 golf balls. On wednesday, he lost 2 more. How many golf balls did he have at the end of wednesday?", "Michael started with 58 golf balls. After losing 23 on tuesday, he had 58 - 23 = 35. After losing 2 more, he had 35 - 2 = 33 golf balls. The answer is $\\boxed{33}$."],
+    ["Olivia has $23. She bought five bagels for $3 each. How much money does she have left?", "Olivia had 23 dollars. 5 bagels for 3 dollars each will be 5 x 3 = 15 dollars. So she has 23 - 15 dollars left. 23 - 15 is 8. The answer is $\\boxed{8}$."]
+  ],
+  "rl_train_size": 2000,
+  "level_weights": {"1": 0.10, "2": 0.20, "3": 0.30, "4": 0.25, "5": 0.15},
+  "sft_size": 5000,
+  "sft_question_types": ["math-word-problem"],
+  "decontamination_ngram": 8,
+  "checker_timeout_seconds": 10,
+  "sources": {
+    "openr1": {"repo_id": "open-r1/OpenR1-Math-220k", "repo_type": "dataset", "revision": "e4e141ec9dea9f8326f4d347be56105859b2bd68",
+               "local_dir": "raw/OpenR1-Math-220k", "allow_patterns": ["data/*.parquet", "README.md"]},
+    "math": {"repo_id": "SevenAIGmbH/MATH-lighteval", "repo_type": "dataset", "revision": "0530c78699ea5e8eb5530600900e1f328b48acad",
+             "local_dir": "raw/MATH", "allow_patterns": ["data/*.parquet", "README.md"]},
+    "math500": {"repo_id": "HuggingFaceH4/MATH-500", "repo_type": "dataset", "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+                "local_dir": "raw/MATH-500", "allow_patterns": ["test.jsonl", "README.md"]},
+    "gsm8k": {"repo_id": "openai/gsm8k", "repo_type": "dataset", "revision": "740312add88f781978c0658806c59bc2815b9866",
+              "local_dir": "raw/gsm8k", "allow_patterns": ["main/*.parquet", "README.md"]},
+    "tokenizer": {"repo_id": "Qwen/Qwen2.5-Math-1.5B", "repo_type": "model", "revision": "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+                  "local_dir": "raw/qwen2.5-tokenizer",
+                  "allow_patterns": ["tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt"]}
+  }
+}
