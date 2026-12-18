@@ -26,7 +26,6 @@ Their covariance can differ.
 | `model/` | the three base models, downloaded with `hf download` (not part of the repository) |
 | `data/` | the four prepared data files in `sft/`, `grpo/`, `eval/` (raw downloads are deleted after the build) |
 | `third_party/` | LLaMA-Factory `v0.9.4` and open-r1 `5b6ff22` (its final commit). Two additions: the `openr1_math_5k` dataset entry in LLaMA-Factory's `data/dataset_info.json`, and the project's `math_accuracy` reward in open-r1's `src/open_r1/rewards.py` (Part 2, step 3). Otherwise unmodified. |
-| `tests/` | unit tests for both parts |
 
 ## Environment (one for everything)
 
@@ -43,7 +42,7 @@ source .venv/bin/activate                    # Windows Git Bash: source .venv/Sc
 needs an NVIDIA driver that supports CUDA 12.4. Run SFT, GRPO and evaluation here.
 
 **Windows or macOS.** You get CPU torch, with no vLLM or DeepSpeed. That is enough for data preparation, the
-unit tests and the CPU smoke tests.
+finite simulation and the analysis scripts.
 
 **Why these versions.**
 - The pins follow open-r1 (torch 2.6.0, transformers 4.52.3, trl 0.18.0, accelerate 1.4.0, math-verify 0.5.2).
@@ -51,14 +50,6 @@ unit tests and the CPU smoke tests.
 - LLaMA-Factory `v0.9.4` is the newest release whose ranges include these pins. Newer releases need transformers ≥ 4.55.
 
 **Slow Hugging Face access.** Set `HF_ENDPOINT=https://hf-mirror.com`.
-
-**Checks**, run from the repository root:
-
-```bash
-python -m unittest discover -s tests -v   # all unit tests (CPU, offline once data/ exists)
-python scripts/smoke_test_grpo.py         # real TRL/open-r1 code on a tiny model, CPU, ~1 min
-python scripts/smoke_test_sft.py          # real LLaMA-Factory reads data/sft through its registry, CPU
-```
 
 ## Part 1: finite simulation
 
@@ -572,8 +563,6 @@ python scripts/make_report.py --out <report folder> --results results/results.cs
   - `results/results.csv`, the results file: one row per model, data set, condition and metric, with its 95 %
     bootstrap interval over problems.
   - `results/report_numbers.json`: the other numbers quoted in the text (paired differences, splits, counts).
-  - The closed form of the expected update (Proposition 1 of the report) is checked by enumeration in
-    `tests/test_llm_report.py`.
 - **The registered hypotheses.** The proposal, the midterm report, `llm/hypotheses.py` and `decision.json` hold H1 and H2
   (reward-only best at Pass@1, penalty-only best at Pass@10, also within a token budget). Both fail on Qwen2.5-1.5B. The
   introduction of the report says what the proposal expected and that the experiments show a different picture.
@@ -609,13 +598,10 @@ gains therefore include fitting the cap, and they were not re-measured without i
   computed from the banks and is rebuilt from them each time.
 - `llm/math_answer.py` is the only answer checker. Data preparation, the GRPO reward and
   evaluation all call it.
-- Large or local outputs are not meant for version control: `model/`, `checkpoints/`, `runs/`,
-  `results/`, `.venv/` and `data/raw/` (if kept). If you make this a git repository, list them
-  in `.git/info/exclude`.
+- Large or local outputs are not in the repository: `model/`, `checkpoints/`, `runs/`,
+  `results/banks/`, `.venv/` and `data/raw/` (if kept). `.gitignore` lists them.
 - If you turn `third_party/` into submodules pinned at the commits above, re-apply the two
   additions:
   - the `openr1_math_5k` entry in LLaMA-Factory's `data/dataset_info.json`;
   - `get_math_accuracy_reward`, the `"math_accuracy"` registry entry and the `stop_token_ids`
     parameter of `get_reward_funcs` in open-r1's `src/open_r1/rewards.py`.
-
-  `tests/test_llm_data_prep.py` and `tests/test_llm_rewards.py` catch a missing one.
